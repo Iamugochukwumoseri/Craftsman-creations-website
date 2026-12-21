@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craftsman | Build your sign</title>
+<meta name="description" content="Pick a material and size for a custom sign in Enugu or Asaba. See a starting price, then send the details on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/build.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo"><img src="img/logo/logo.png" width="150" height="70" alt="Craftsman"></a>
+    <nav>
+      <a href="signs.html">Signs</a>
+      <a href="build.html" aria-current="page">Build</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="#" data-wa class="btn p">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="builder">
+    <div class="wrap">
+      <h1>Build your sign</h1>
+      <p class="lead">Choose a material and enter the size. The price updates as you go.</p>
+      <p class="note">This is a starting estimate. The final price is confirmed after we design the sign.</p>
+      <form class="layout" id="builder">
+        <div>
+          <div class="materials" id="materials"></div>
+          <div class="size" id="size">
+            <label>Width (ft)
+              <input id="width" name="width" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="4">
+            </label>
+            <label>Height (ft)
+              <input id="height" name="height" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="2">
+            </label>
+          </div>
+        </div>
+        <aside class="estimate">
+          <h2>Estimate</h2>
+          <p class="price" id="price">—</p>
+          <p class="detail" id="detail">Enter a width and height to see a price.</p>
+          <a href="#size" class="btn p" id="send" aria-disabled="true">Send this quote on WhatsApp</a>
+        </aside>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Craftsman. All rights reserved.</span>
+    <span><a href="mailto:thecraftsmancreations42@gmail.com">thecraftsmancreations42@gmail.com</a></span>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><span>Message us on WhatsApp</span><a href="#" data-wa aria-label="Open WhatsApp">&#10148;</a></div>
+
+<script src="js/materials.js"></script>
+<script src="js/main.js"></script>
+<script src="js/build.js"></script>
+</body>
+</html>
