@@ -2,11 +2,6 @@
    Order: hero, work carousel, sign types, design to installed, process, about and contact. */
 
 /* hero: photo slideshow background */
-.cta {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-}
 
 .hero {
   position:relative;
@@ -19,7 +14,11 @@
 
 .slides {
   position:absolute;
-  inset:0;
+  top:-12%;
+  bottom:0;
+  left:0;
+  right:0;
+  will-change:transform;
 }
 
 .slide {
@@ -168,37 +167,10 @@
   border-color:var(--acc);
 }
 
-.card {
-  position:relative;
-  aspect-ratio:4/3;
-  border-radius:10px;
-  overflow:hidden;
-  background:var(--s1);
-}
 
-.card img,.card .ph {
-  transition:transform .5s var(--ease);
-}
 
-.card:hover img,.card:hover .ph {
-  transform:scale(1.05);
-}
 
-.card figcaption {
-  position:absolute;
-  inset:auto 0 0;
-  padding:34px 14px 12px;
-  background:linear-gradient(transparent,rgba(10,10,10,.94));
-  font-size:13px;
-  font-weight:600;
-}
 
-.card small {
-  display:block;
-  color:var(--acc);
-  font-weight:500;
-  font-size:12px;
-}
 
 .rv {
   opacity:0;
@@ -430,25 +402,4 @@
     grid-template-columns:1fr;
     gap:40px;
   }
-}
-
-/* small helpers */
-.h-sm {
-  font-size:26px;
-}
-
-.lead-sm {
-  font-size:15px;
-}
-
-.link {
-  color:var(--acc);
-}
-
-.ph-2 {
-  background:linear-gradient(135deg,#242424,#161616);
-}
-
-.ph-3 {
-  background:linear-gradient(135deg,#1f2a24,#141414);
 }

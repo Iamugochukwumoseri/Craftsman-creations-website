@@ -3,44 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Craftsman | Gallery</title>
-<meta name="description" content="Custom signs designed, made and installed in Enugu and Asaba. Acrylic, LED, neon, wall and 3D letter signs. Get a quote on WhatsApp.">
+<title>Gallery | Craftsman</title>
+<meta name="description" content="Signs we have designed, made and installed for hotels, plazas and businesses in Enugu and Asaba.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/pages.css">
 </head>
-
-
 <body>
-    <header>
-        <div class="wrap">
-          <a href="index.html" class="logo"><img src="img/logo/logo.png" width="150" height="70" alt="Craftsman"></a>
-          <nav>
-            <a href="signs.html">Signs</a>
-            <a href="build.html">Build</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
-            <a href="#" data-wa class="btn p">Get a quote</a>
-          </nav>
-        </div>
-    </header>
+<div class="progress" id="progress"></div>
+<header id="hdr">
+  <div class="wrap">
+    <!-- logo: save a light/white version as img/logo.png (transparent PNG or SVG, about 160x48) -->
+    <a href="index.html" class="logo"><img src="img/logo.png" alt="Craftsman" width="160" height="48"></a>
+    <nav id="nav" aria-label="Main">
+      <a href="signs.html">Signs</a>
+      <a href="build.html">Build</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="#" data-wa class="btn p">Get a quote</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  </div>
+</header>
 
+<main>
+<section class="page-hero"><div class="wrap"><h1 data-split>Our work</h1><p class="lead" data-reveal style="--d:3">Hotels, plazas and businesses we have signed from design to installation.</p></div></section>
+<section><div class="wrap">
+<div class="filters" role="group" aria-label="Filter by sign type" data-reveal><button class="chip on" data-k="all">All</button><button class="chip" data-k="acrylic">Acrylic</button><button class="chip" data-k="led">LED</button><button class="chip" data-k="neon">Neon</button><button class="chip" data-k="wall">Wall</button><button class="chip" data-k="3d">3D letters</button></div>
+<div class="gal" id="gal"></div>
+</div></section>
+<dialog id="viewer" aria-label="Project photo"><button class="x" aria-label="Close">&times;</button><div class="media"></div><p></p></dialog>
+<section class="band"><div class="wrap"><h2 data-split>Want a sign like this?</h2><a href="#" data-wa class="btn p" data-reveal style="--d:3">Get a quote on WhatsApp</a></div></section>
+</main>
 
-    <footer>
-      <div class="wrap">
-        <span>&copy; 2026 Craftsman. All rights reserved.</span>
-        <span><a href="mailto:thecraftsmancreations42@gmail.com">thecraftsmancreations42@gmail.com</a></span>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="img/logo.png" alt="Craftsman" width="140" height="42"><p>Signs designed, made and installed in Enugu and Asaba.</p></div>
+      <div><h3>Pages</h3>
+        <a href="signs.html">Signs</a>
+      <a href="build.html">Build</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
       </div>
-    </footer>
-    
-    <div class="bar" id="bar"><span>Message us on WhatsApp</span><a href="#" data-wa aria-label="Open WhatsApp">&#10148;</a></div>
-    
-    <script src="js/main.js"></script>
+      <div><h3>Contact</h3>
+        <a href="tel:+2349064241183">+234 906 424 1183</a>
+        <a href="mailto:thecraftsmancreations42@gmail.com">thecraftsmancreations42@gmail.com</a>
+        <a href="#" data-wa>WhatsApp</a>
+      </div>
+    </div>
+    <p class="foot-note">&copy; 2026 Craftsman. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><span>Message us on WhatsApp</span><a href="#" data-wa aria-label="Open WhatsApp">&#10148;</a></div>
+<script src="js/projects.js"></script>
+<script src="js/main.js"></script>
+<script src="js/gallery.js"></script>
 </body>
-
 </html>
-
-    

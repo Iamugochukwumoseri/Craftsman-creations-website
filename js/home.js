@@ -43,3 +43,9 @@ hb.forEach((d, i) => d.onclick = () => { show(i); run(); });
 pb.onclick = () => { paused = !paused; label(); run(); };
 document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(ht) : run());
 show(0); label(); run();
+
+// Hero photo drifts slightly slower than the page
+const heroBg = document.querySelector('.slides');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  addEventListener('scroll', () => { if (scrollY < 900) heroBg.style.transform = `translate3d(0, ${scrollY * .2}px, 0)`; }, {passive: true});
+}

@@ -3,69 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Craftsman | Build your sign</title>
-<meta name="description" content="Pick a material and size for a custom sign in Enugu or Asaba. See a starting price, then send the details on WhatsApp.">
+<title>Build your sign | Craftsman</title>
+<meta name="description" content="Design your sign step by step: pick the type, material, colour and size, see it live and get a starting estimate. Craftsman, Enugu and Asaba.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/build.css">
 </head>
 <body>
-
-<header>
+<div class="progress" id="progress"></div>
+<header id="hdr">
   <div class="wrap">
-    <a href="index.html" class="logo"><img src="img/logo/logo.png" width="150" height="70" alt="Craftsman"></a>
-    <nav>
+    <!-- logo: save a light/white version as img/logo.png (transparent PNG or SVG, about 160x48) -->
+    <a href="index.html" class="logo"><img src="img/logo.png" alt="Craftsman" width="160" height="48"></a>
+    <nav id="nav" aria-label="Main">
       <a href="signs.html">Signs</a>
       <a href="build.html" aria-current="page">Build</a>
       <a href="gallery.html">Gallery</a>
+      <a href="how-it-works.html">How it works</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a href="#" data-wa class="btn p">Get a quote</a>
     </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </div>
 </header>
 
 <main>
-  <section class="builder">
-    <div class="wrap">
-      <h1>Build your sign</h1>
-      <p class="lead">Choose a material and enter the size. The price updates as you go.</p>
-      <p class="note">This is a starting estimate. The final price is confirmed after we design the sign.</p>
-      <form class="layout" id="builder">
-        <div>
-          <div class="materials" id="materials"></div>
-          <div class="size" id="size">
-            <label>Width (ft)
-              <input id="width" name="width" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="4">
-            </label>
-            <label>Height (ft)
-              <input id="height" name="height" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="2">
-            </label>
-          </div>
+<section class="build">
+  <div class="wrap">
+    <h1 data-split>Build your sign</h1>
+    <p class="lead" data-reveal style="--d:3">Pick a sign, type your name, set the size and watch it come together.</p>
+    <p class="demo" id="demo" hidden>Demo prices. Replace the rates in js/build-data.js before launch.</p>
+    <div class="cfg">
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <div class="sign" id="sign"><span id="signText"></span></div>
+          <div class="dn" role="group" aria-label="Preview lighting"><button type="button" data-v="day" class="on">Day</button><button type="button" data-v="night">Night</button></div>
         </div>
-        <aside class="estimate">
-          <h2>Estimate</h2>
-          <p class="price" id="price">—</p>
-          <p class="detail" id="detail">Enter a width and height to see a price.</p>
-          <a href="#size" class="btn p" id="send" aria-disabled="true">Send this quote on WhatsApp</a>
-        </aside>
+        <p class="stage-note">A preview to guide you. We confirm the final look in the design.</p>
+      </div>
+      <form class="panel" id="builder" onsubmit="return false">
+        <ol class="steps" id="stepper"></ol>
+        <fieldset class="pane" data-step="0"><legend>Choose your sign</legend><div class="opts" id="types"></div><h3>Material</h3><div class="opts small" id="materials"></div></fieldset>
+        <fieldset class="pane" data-step="1" hidden><legend>Your design</legend>
+          <label class="field">Text on the sign<input id="text" maxlength="24" placeholder="Your business name" autocomplete="off"></label>
+          <h3>Colour</h3><div class="swatches" id="colours"></div></fieldset>
+        <fieldset class="pane" data-step="2" hidden><legend>Size</legend>
+          <div class="size"><label class="field">Width (ft)<input id="width" type="number" inputmode="decimal" min="0.5" step="0.5"></label><label class="field">Height (ft)<input id="height" type="number" inputmode="decimal" min="0.5" step="0.5"></label></div>
+          <div class="chips" id="presets"></div><p class="hint" id="sizeHint"></p></fieldset>
+        <fieldset class="pane" data-step="3" hidden><legend>Extras</legend><div class="opts small" id="extras"></div></fieldset>
+        <div class="pane" data-step="4" hidden><h2>Review</h2><dl class="sum" id="sum"></dl><p class="hint">This is a starting estimate. The final price is confirmed after we design the sign.</p><p class="hint ok" id="sendNote" aria-live="polite"></p></div>
       </form>
     </div>
-  </section>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 Craftsman. All rights reserved.</span>
-    <span><a href="mailto:thecraftsmancreations42@gmail.com">thecraftsmancreations42@gmail.com</a></span>
+    <div class="foot">
+      <div><img src="img/logo.png" alt="Craftsman" width="140" height="42"><p>Signs designed, made and installed in Enugu and Asaba.</p></div>
+      <div><h3>Pages</h3>
+        <a href="signs.html">Signs</a>
+      <a href="build.html">Build</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div><h3>Contact</h3>
+        <a href="tel:+2349064241183">+234 906 424 1183</a>
+        <a href="mailto:thecraftsmancreations42@gmail.com">thecraftsmancreations42@gmail.com</a>
+        <a href="#" data-wa>WhatsApp</a>
+      </div>
+    </div>
+    <p class="foot-note">&copy; 2026 Craftsman. All rights reserved.</p>
   </div>
 </footer>
 
-<div class="bar" id="bar"><span>Message us on WhatsApp</span><a href="#" data-wa aria-label="Open WhatsApp">&#10148;</a></div>
+<div class="pricebar">
+  <div><small>Starting from</small><b id="price" aria-live="polite">&mdash;</b></div>
+  <div class="pb-actions"><button type="button" class="btn g" id="back">Back</button><button type="button" class="btn p" id="next">Next</button></div>
+</div>
 
-<script src="js/materials.js"></script>
+<script src="js/build-data.js"></script>
 <script src="js/main.js"></script>
 <script src="js/build.js"></script>
 </body>
