@@ -3,8 +3,10 @@
 
 // Projects: add real photos here. img = '' shows a placeholder.
 const PROJECTS = [
-  {t:'Hotel signage', l:'Hotel name, Enugu', img:''}, {t:'Plaza signage', l:'Plaza name, Asaba', img:''},
-  {t:'Hotel entrance letters', l:'Hotel name, Enugu', img:''}, {t:'Plaza building sign', l:'Plaza name, Enugu', img:''}
+  {t:'Hotel signage', l:'Swiss Brooks, Asaba', img:'img/sb2.jpeg'}, 
+  {t:'Plaza signage', l:'Henoj Plaza, Asaba', img:'img/hp4.jpeg'},
+  {t:'Hotel entrance letters', l:'Hotel name, Enugu', img:'img/sb2.jpeg'}, 
+  {t:'Plaza building sign', l:'Plaza name, Enugu', img:'img/sb2.jpeg'}
 ];
 
 // Gallery page. c is the sign type: acrylic, led, neon, wall or 3d.
