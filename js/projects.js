@@ -14,12 +14,12 @@ const GALLERY = [
   {t:'Illuminated LED sign', l:'Hotel name, Enugu', c:'led', img:'img/signage/wall1.jpg'},
   {t:'Acrylic reception sign', l:'Plaza name, Asaba', c:'acrylic', img:'img/signage/wall2.jpg'},
   {t:'3D letters', l:'Hotel name, Enugu', c:'3d', img:'img/signage/3d.jpg'},
-  {t:'Neon sign', l:'Lounge name, Enugu', c:'neon', img:'img/signage/neon102.jpg'},
+  {t:'Neon sign', l:'Saloon, Enugu', c:'neon', img:'img/signage/neon102.jpg'},
   {t:'Wall sign', l:'Plaza name, Asaba', c:'wall', img:'img/signage/'},
   {t:'LED channel letters', l:'Plaza name, Enugu', c:'led', img:'img/signage/'},
   {t:'Acrylic logo wall', l:'Office name, Enugu', c:'acrylic', img:'img/signage/'},
-  {t:'3D entrance letters', l:'Hotel name, Asaba', c:'3d', img:'img/signage/'},
+  {t:'3D entrance Sign', l:'Spa & Skincare, Asaba', c:'3d', img:'img/signage/'},
   {t:'Neon sign', l:'Restaurant name, Asaba', c:'neon', img:'img/signage/'},
-  {t:'Wall lettering', l:'Hotel name, Enugu', c:'wall', img:'img/signage/'},
-  {t:'LED sign', l:'Plaza name, Asaba', c:'led', img:'img/signage/'}
+  {t:'3D entrance Sign', l:'B, Enugu', c:'wall', img:'img/signage/'},
+  {t:'LED sign', l:'Furniture, Asaba', c:'led', img:'img/signage/outside.jpg'}
 ];
