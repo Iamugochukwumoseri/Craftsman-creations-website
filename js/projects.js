@@ -11,15 +11,15 @@ const PROJECTS = [
 
 // Gallery page. c is the sign type: acrylic, led, neon, wall or 3d.
 const GALLERY = [
-  {t:'Illuminated LED sign', l:'Hotel name, Enugu', c:'led', img:''},
-  {t:'Acrylic reception sign', l:'Plaza name, Asaba', c:'acrylic', img:''},
-  {t:'3D letters', l:'Hotel name, Enugu', c:'3d', img:''},
-  {t:'Neon sign', l:'Lounge name, Enugu', c:'neon', img:''},
-  {t:'Wall sign', l:'Plaza name, Asaba', c:'wall', img:''},
-  {t:'LED channel letters', l:'Plaza name, Enugu', c:'led', img:''},
-  {t:'Acrylic logo wall', l:'Office name, Enugu', c:'acrylic', img:''},
-  {t:'3D entrance letters', l:'Hotel name, Asaba', c:'3d', img:''},
-  {t:'Neon sign', l:'Restaurant name, Asaba', c:'neon', img:''},
-  {t:'Wall lettering', l:'Hotel name, Enugu', c:'wall', img:''},
-  {t:'LED sign', l:'Plaza name, Asaba', c:'led', img:''}
+  {t:'Illuminated LED sign', l:'Hotel name, Enugu', c:'led', img:'img/signage/wall1.jpg'},
+  {t:'Acrylic reception sign', l:'Plaza name, Asaba', c:'acrylic', img:'img/signage/wall2.jpg'},
+  {t:'3D letters', l:'Hotel name, Enugu', c:'3d', img:'img/signage/3d.jpg'},
+  {t:'Neon sign', l:'Lounge name, Enugu', c:'neon', img:'img/signage/neon102.jpg'},
+  {t:'Wall sign', l:'Plaza name, Asaba', c:'wall', img:'img/signage/'},
+  {t:'LED channel letters', l:'Plaza name, Enugu', c:'led', img:'img/signage/'},
+  {t:'Acrylic logo wall', l:'Office name, Enugu', c:'acrylic', img:'img/signage/'},
+  {t:'3D entrance letters', l:'Hotel name, Asaba', c:'3d', img:'img/signage/'},
+  {t:'Neon sign', l:'Restaurant name, Asaba', c:'neon', img:'img/signage/'},
+  {t:'Wall lettering', l:'Hotel name, Enugu', c:'wall', img:'img/signage/'},
+  {t:'LED sign', l:'Plaza name, Asaba', c:'led', img:'img/signage/'}
 ];
