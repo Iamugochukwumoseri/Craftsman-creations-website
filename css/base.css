@@ -550,9 +550,8 @@ footer {
 
 /* ---------- header: floating liquid glass pill ---------- */
 header {
-  top: 12px;
-  left: 12px;
-  right: 12px;
+  width: 100%;
+  height: auto;
 }
 
 /* the old full-width bar is replaced by the pill */
