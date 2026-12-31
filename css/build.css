@@ -180,7 +180,7 @@
   from {
     opacity:0;
     transform:translateY(10px);
-  };
+  }
 }
 
 .opts {
@@ -408,11 +408,11 @@
   }
   .stage {
     aspect-ratio:16/8;
-  };
+  }
 }
 
 @media(prefers-reduced-motion:reduce) {
   .pane {
     animation:none;
-  };
+  }
 }

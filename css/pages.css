@@ -86,7 +86,7 @@
   }
   .row:nth-child(even) .media {
     order:0;
-  };
+  }
 }
 
 /* closing call to action */
@@ -220,7 +220,7 @@ blockquote {
   }
   .about-grid .media {
     max-width:320px;
-  };
+  }
 }
 
 /* contact */
@@ -292,5 +292,5 @@ blockquote {
   .cols {
     grid-template-columns:1fr;
     gap:36px;
-  };
+  }
 }
