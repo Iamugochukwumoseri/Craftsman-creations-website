@@ -502,7 +502,7 @@ footer {
   background: var(--s1);
 }
 
-.social svg {
+.social svg { 
   width: 18px;
   height: 18px;
 }
@@ -543,3 +543,120 @@ footer {
     display:none;
   };
 }
+
+/* Craftsman | liquid glass header and extra whitespace.
+   Paste this at the END of css/base.css (it must come after the header rules). */
+
+
+/* ---------- header: floating liquid glass pill ---------- */
+header {
+  top: 12px;
+  left: 12px;
+  right: 12px;
+}
+
+/* the old full-width bar is replaced by the pill */
+header::before {
+  display: none;
+}
+
+header .wrap {
+  position: relative;
+  height: 64px;
+  padding: 0 12px 0 22px;
+}
+
+/* the glass layer lives on a pseudo-element so the mobile menu (position: fixed) keeps working */
+header .wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)),
+    rgba(10, 10, 10, .35);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .35),
+    inset 0 -1px 0 rgba(255, 255, 255, .05),
+    0 10px 30px rgba(0, 0, 0, .35);
+  transition: background .35s var(--ease);
+}
+
+/* a little more body once the page scrolls under it */
+header.scrolled .wrap::before {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04)),
+    rgba(10, 10, 10, .6);
+}
+
+/* browsers without backdrop-filter get a solid pill */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header .wrap::before {
+    background: rgba(10, 10, 10, .94);
+  }
+}
+
+html {
+  scroll-padding-top: 100px;
+}
+
+@media (max-width: 860px) {
+  header {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+  }
+
+  header .wrap {
+    padding: 0 8px 0 16px;
+  }
+}
+
+
+/* ---------- whitespace: more room, fewer things competing ---------- */
+.wrap {
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+main section {
+  padding-block: clamp(72px, 11vw, 136px);
+}
+
+main .page-hero {
+  padding: clamp(150px, 20vw, 200px) 0 clamp(56px, 8vw, 96px);
+}
+
+main .band {
+  padding-block: clamp(80px, 12vw, 128px);
+}
+
+main .row {
+  padding-block: clamp(56px, 8vw, 96px);
+  gap: clamp(32px, 6vw, 80px);
+}
+
+main .gal {
+  gap: 24px;
+}
+
+main .type {
+  padding-block: 28px;
+}
+
+h2 {
+  margin-bottom: 16px;
+}
+
+.lead {
+  line-height: 1.75;
+}
+
+.foot {
+  gap: 56px;
+}
+
+
