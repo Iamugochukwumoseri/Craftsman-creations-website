@@ -5,8 +5,8 @@
 const PROJECTS = [
   {t:'Hotel signage', l:'Swiss Brooks, Asaba', img:'img/sb2.jpeg'}, 
   {t:'Plaza signage', l:'Henoj Plaza, Asaba', img:'img/hp4.jpeg'},
-  {t:'Hotel entrance letters', l:'Hotel name, Enugu', img:'img/sb2.jpeg'}, 
-  {t:'Plaza building sign', l:'Plaza name, Enugu', img:'img/sb2.jpeg'}
+  {t:'Road Side Signage', l:'FFJ Eatery, Asaba', img:'img/ffj2.jpg'}, 
+  {t:'Store Front Signage', l:'Faith Luxury, Asaba', img:'img/pair1fin.jpg'}
 ];
 
 // Gallery page. c is the sign type: acrylic, led, neon, wall or 3d.
