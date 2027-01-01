@@ -107,7 +107,7 @@ h2 {
   border-color:var(--acc);
 }
 
-/* header: transparent over the page, solid once scrolled */
+/* header: liquid glass bar, full width, no outline */
 html {
   scroll-padding-top:84px;
 }
@@ -125,15 +125,34 @@ header::before {
   position:absolute;
   inset:0;
   z-index:-1;
-  background:rgba(10,10,10,.88);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--ln);
-  opacity:0;
-  transition:opacity .35s var(--ease);
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04)),
+    rgba(10,10,10,.35);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+  transition:background .35s var(--ease);
 }
 
-header.scrolled::before,body.menu-open header::before {
-  opacity:1;
+/* a little more body once the page scrolls under it */
+header.scrolled::before {
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),
+    rgba(10,10,10,.55);
+}
+
+/* mobile menu open: solid bar */
+body.menu-open header::before {
+  background:var(--bg);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  box-shadow:none;
+}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  header::before {
+    background:rgba(10,10,10,.94);
+  }
 }
 
 header .wrap {
@@ -255,7 +274,7 @@ body.menu-open .menu-btn span:nth-child(2) {
     margin:16px 0 0;
     padding:16px 32px;
     font-size:16px;
-  };
+  }
 }
 
 /* placeholder block shown until a real photo is added */
@@ -314,7 +333,7 @@ footer {
 @media(max-width:700px) {
   .foot {
     grid-template-columns:1fr;
-  };
+  }
 }
 
 /* sticky message bar */
@@ -541,118 +560,84 @@ footer {
   }
   .progress {
     display:none;
-  };
-}
-
-
-/* ---------- header: floating liquid glass pill ---------- */
-header {
-  width: 100%;
-  height: auto;
-}
-
-/* the old full-width bar is replaced by the pill */
-header::before {
-  display: none;
-}
-
-header .wrap {
-  position: relative;
-  height: 64px;
-  padding: 0 12px 0 22px;
-}
-
-/* the glass layer lives on a pseudo-element so the mobile menu (position: fixed) keeps working */
-header .wrap::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)),
-    rgba(10, 10, 10, .35);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, .16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .35),
-    inset 0 -1px 0 rgba(255, 255, 255, .05),
-    0 10px 30px rgba(0, 0, 0, .35);
-  transition: background .35s var(--ease);
-}
-
-/* a little more body once the page scrolls under it */
-header.scrolled .wrap::before {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04)),
-    rgba(10, 10, 10, .6);
-}
-
-/* browsers without backdrop-filter get a solid pill */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  header .wrap::before {
-    background: rgba(10, 10, 10, .94);
   }
 }
 
-html {
-  scroll-padding-top: 100px;
+/* ---------- whitespace: two variables set the breathing room for the whole site ---------- */
+:root {
+  --space-section:clamp(72px,11vw,136px);
+  --space-inner:clamp(32px,5vw,56px);
 }
 
-@media (max-width: 860px) {
-  header {
-    top: 8px;
-    left: 8px;
-    right: 8px;
-  }
-
-  header .wrap {
-    padding: 0 8px 0 16px;
-  }
-}
-
-
-/* ---------- whitespace: more room, fewer things competing ---------- */
 .wrap {
-  padding-inline: clamp(20px, 5vw, 48px);
+  padding-inline:clamp(20px,5vw,48px);
 }
 
 main section {
-  padding-block: clamp(72px, 11vw, 136px);
+  padding-block:var(--space-section);
 }
 
 main .page-hero {
-  padding: clamp(150px, 20vw, 200px) 0 clamp(56px, 8vw, 96px);
+  padding:clamp(150px,20vw,200px) 0 clamp(56px,8vw,96px);
 }
 
 main .band {
-  padding-block: clamp(80px, 12vw, 128px);
+  padding-block:var(--space-section);
 }
 
 main .row {
-  padding-block: clamp(56px, 8vw, 96px);
-  gap: clamp(32px, 6vw, 80px);
+  padding-block:clamp(56px,8vw,96px);
+  gap:clamp(32px,6vw,80px);
+}
+
+main .types,
+main .car,
+main .cmp,
+main .steps {
+  margin-top:var(--space-inner);
 }
 
 main .gal {
-  gap: 24px;
+  gap:24px;
 }
 
 main .type {
-  padding-block: 28px;
+  padding-block:28px;
 }
 
 h2 {
-  margin-bottom: 16px;
+  margin-bottom:16px;
 }
 
 .lead {
-  line-height: 1.75;
+  line-height:1.75;
 }
 
 .foot {
-  gap: 56px;
+  gap:56px;
 }
 
+/* ---------- background photo slot: a quiet image behind a section, used as whitespace ---------- */
+.has-bg {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
 
+.has-bg > .bgimg {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.4;
+}
+
+.has-bg::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,var(--bg) 0%,rgba(10,10,10,.55) 30%,rgba(10,10,10,.55) 70%,var(--bg) 100%);
+}
